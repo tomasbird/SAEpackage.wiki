@@ -25,7 +25,6 @@ The application consists of different tabs for each stage of the analysis. These
 # Landing Page
 The landing page provides the gateway to the application features. Use the tabs at the top of the page to access different parts of the application. 
   
-x
 
 ![SAE Application Landing Page](https://github.com/tomasbird/SAEpackage/blob/main/img/LandingPage.png)
 ***
@@ -46,61 +45,51 @@ Code used to conduct harmonization are included in the appendix.
 Survey and census data each have their own tabs to assist with data loading.  By default, data from Nepal will load, as the 'Use Nepal data' checkbox will be checked. To use other data, uncheck this box.
   
   
-![Checkbox for loading data from Nepal](images/Use_Nepal.png)
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Use_Nepal.png](Checkbox for loading data from Nepal)
 
 
 ## Survey tab
 Survey data should include three different types of data:  the indicator of interest,  a column for the names of the survey regions used and additional columns for variables that will be used in the predictive model.  If loading an external file, uncheck the 'Use Nepal Data' box and click on the 'choose a .csv file' box to select a file.
 
-![Survey Tab](images/Survey_Tab.png){#id .class width=60% height=60%}
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Tab.png](The Survey tab shows options for selecting or uploading data)
 
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Load_Survey.png](The load button for survey data lets you choose datasets on your computer)
 
-![Load button for survey data](images/Load_Survey.png){#id .class width=30% height=30%}
 
 Once you have selected a file, it should appear at the bottom of the page.  
   
-![Survey Tab](images/Survey_Table.png){#id .class width=70% height=70%}
-  
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Table.png](Display of the Survey Table)
 
 Next, select a shapefile representing the survey regions.  
-![Census shapefile selection](images/Choose_Census.png){#id .class width=30% height=30%}
-  
+
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Choose_Census.png](Dialogue for census shapefile selection)
+
+ 
 At present, only ESRI shapefiles are accepted.  it is also important that when selecting the shapefile,  all associated files are selected. Once a shapefile has been loaded it should appear at the top of the page. 
   
-
-![Choosing all files for a shapefile](images/Select_Shapefile.png){#id .class width=60% height=60%}
-  
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Select_Shapefile.png](Selecting all files for uploading a shapefile)
   
 Once the shapefiles are loaded, a map will appear, unless there has been an error. 
   
- 
-![Map of survey areas](images/Survey_Map.png){#id .class width=50% height=50%}
-  
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Map.png](Empty map of survey areas)
     
 When the survey data have been loaded, you should select which variable will be the indicator to model, using the drop-down menu.
   
-![Indicator selection tab](images/Tab2_Select_Variables.png){#id .class width=30% height=30%}
-  
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Variables.png](Selecting indicators in the Indicator selection tab)
     
 Note that only binary variables are currently supported.  Variables should be formatted as '0' or '1' only.  Users should then select which variable represents the region or strata names in the data, as these will be used both in mapping and in creation of fixed or random effects. These region names should also be present and identically named in the census data to ensure accurate matching between the datasets.  
   
-  
-![Survey area names](images/Tab2_Select_Survey_Spatial.png){#id .class width=30% height=30%}
-  
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Survey_Spatial.png](Selecting Survey area names)
     
 ## Census
   
-  
 When selecting the census tab, default the map and table information will take some time to load as the datasets are larger.
     
-![The Census tab controls upload and structuring of census data](images/Census_Tab.png){#id .class width=50% height=50%}
-  
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Census_Tab.png](The Census tab controls upload and structuring of census data)
     
 After the survey data are loaded, Census data should be loaded in a similar way. Note that the census data should include both the same survey stratum names as the survey data, as well as an additional spatial stratum representing the area at which predictions will be made.
   
-  
-![Census spatial area selection](images/Tab2_Select_Census_Spatial.png){#id .class width=30% height=30%}
-  
+![https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Census_Spatial.png](The census spatial area selection menu looks in the census data columns)
     
 Users then can select the predictor variables that will be. Note that only predictors that appear in both survey and census data can be selected. To reduce confusion, it is best that the loaded data only include variables that will be relevant to the analysis. However, these variables can be removed later if they are not needed.
   
