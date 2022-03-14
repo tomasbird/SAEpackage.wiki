@@ -57,44 +57,44 @@ Survey data should include three different types of data:  the indicator of inte
 
 Once you have selected a file, it should appear at the bottom of the page.  
   
-![Display of the Survey Table](/img/Survey_Table.png)
+![Display of the Survey Table](https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Table.png)
 
-https://github.com/tomasbird/SAEpackage/blob/main
+
 Next, select a shapefile representing the survey regions.  
 
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Choose_Census.png](Dialogue for census shapefile selection)
+![Dialogue for census shapefile selection](https://github.com/tomasbird/SAEpackage/blob/main/img/Choose_Census.png)
 
  
-At present, only ESRI shapefiles are accepted.  it is also important that when selecting the shapefile,  all associated files are selected. Once a shapefile has been loaded it should appear at the top of the page. 
+At present, only ESRI shapefiles are accepted.  it is also important that when selecting the shapefile,  all associated files are selected. Once a shapefile has been loaded it should appear at the top of the page. Note also that census shapefiles can take a lot longer to load as they contain more detail.
   
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Select_Shapefile.png](Selecting all files for uploading a shapefile)
+![Selecting all files for uploading a shapefile](https://github.com/tomasbird/SAEpackage/blob/main/img/Select_Shapefile.png)
   
 Once the shapefiles are loaded, a map will appear, unless there has been an error. 
   
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Map.png](Empty map of survey areas)
+![Empty map of survey areas](https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Map.png)
     
 When the survey data have been loaded, you should select which variable will be the indicator to model, using the drop-down menu.
   
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Variables.png](Selecting indicators in the Indicator selection tab)
+![Selecting indicators in the Indicator selection tab](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Variables.png)
     
 Note that only binary variables are currently supported.  Variables should be formatted as '0' or '1' only.  Users should then select which variable represents the region or strata names in the data, as these will be used both in mapping and in creation of fixed or random effects. These region names should also be present and identically named in the census data to ensure accurate matching between the datasets.  
   
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Survey_Spatial.png](Selecting Survey area names)
+![Selecting Survey area names](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Survey_Spatial.png)
     
 ## Census
   
 When selecting the census tab, default the map and table information will take some time to load as the datasets are larger.
     
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Census_Tab.png](The Census tab controls upload and structuring of census data)
+![The Census tab controls upload and structuring of census data](https://github.com/tomasbird/SAEpackage/blob/main/img/Census_Tab.png)
     
 After the survey data are loaded, Census data should be loaded in a similar way. Note that the census data should include both the same survey stratum names as the survey data, as well as an additional spatial stratum representing the area at which predictions will be made.
   
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Census_Spatial.png](The census spatial area selection menu looks in the census data columns)
+![The census spatial area selection menu looks in the census data columns](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Census_Spatial.png)
     
 Users then can select the predictor variables that will be. Note that only predictors that appear in both survey and census data can be selected. To reduce confusion, it is best that the loaded data only include variables that will be relevant to the analysis. However, these variables can be removed later if they are not needed.
   
   
-![Select predictor variables](images/Tab2_Select_Predictors.png){#id .class width=30% height=30%}
+![Select predictor variables](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Predictors.png){#id .class width=30% height=30%}
   
 ***
    
@@ -108,69 +108,69 @@ A simple way to check whether the two data types are related is to look at how c
 When opening the **Compare data** Tab, the first tab displays a scatterplot of the correlations between data variables. These plots are based on data aggregated at the survey region level. Variables that appear linearly correlated between survey and census shold be considered for inclusion in the model. Those that are not should be excluded, unless there is some reason to explicitly include them.
   
   
-![Scatterplot of distributions of variables at survey region level](images/Tab3_Compare_Distributions.png){#id .class width=50% height=50%}
+![Scatterplot of distributions of variables at survey region level](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab3_Compare_Distributions.png){#id .class width=50% height=50%}
   
    
 ## Distributions.
 For a closer look at individual predictors, in the distributions tab we look more closely at the distributions of individual variables to see how different levels of each variable correlate. Use the drop-down menu to select which variable to view. Here we can look more closely at the different levels of each variable. 
   
   
-![Barplots and scatterplots of individual variables](images/Tab3_Barplot_Scatterplot.png){#id .class width=50% height=50%}
+![Barplots and scatterplots of individual variables](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab3_Barplot_Scatterplot.png){#id .class width=50% height=50%}
   
    
 ## Spatial
 Finally, it's important that the spatial distribution of effort is similar in survey and census data. The map in the spatial section shows the relative effort applied in each survey region. 
   
-![Spatial distribution of sampling effort](images/Tab3_Spatial_Distribution.png){#id .class width=50% height=50%}
+![Spatial distribution of sampling effort](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab3_Spatial_Distribution.png){#id .class width=50% height=50%}
 
 *** 
   
 # Model Setup
 The model setup tab provides tools to further check the suitability of variables for prediction before building the model. The model building component then allows you to see how inclusion of different parameters influences the model outcome.
     
-![Model building tab](images/Tab4_Models.png){#id .class width=50% height=50%}
+![Model building tab](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Models.png)
   
 ## Parameter Tests
 The parameter tests component uses alias testing and variance inflation factors to look for variables that are highly correlated with one another.  The Alias test button looks for variables that are perfectly correlated, and must be run before the Collinearity or Variance Inflation Factors (VIF) test.  The VIF test checks each variable for variance inflation. Run the Alias test first, as the VIF test cannot run on variables that are nearly identical.  
   
-![Alias test button](images/Tab4_Aliasing.png){#id .class width=30% height=30%}
+![Alias test button](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Aliasing.png)
 
 The results of the Alias test will indicate whether there are variables that need removing from the candidate variable set. 
   
-![Alias reporting](images/Tab4_Alias_test.png){#id .class width=50% height=50%}
+![Alias reporting](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Alias_test.png)
   
 When variables are identified in the Alias test, you can remove them from the list of parameters
   
-![Removal of 'mother tongue' as a predictor](images/Tab4_Exclude_Parameters.png){#id .class width=30% height=30%}
+![Removal of 'mother tongue' as a predictor](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Exclude_Parameters.png)
 
 After removing the indicated variables from the list of predictors, you should re-run the alias test, then you can run the VIF test to test for collinearity. 
   
-![Collinearity button](images/Tab4_Collinearity_Button.png){#id .class width=30% height=30%}
+![Collinearity button](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Collinearity_Button.png)
 
 In the VIF test, results show a GVIF score and a degrees of freedom (DF). Variables that have a GVIF score of higher than 2 should be removed also, as including them may lead to unexpected predictions. 
   
-![Variance Inflation Factor results](images/Tab4_VIF_Result.png){#id .class width=60% height=60%}
+![Variance Inflation Factor results](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_VIF_Result.png)
   
 ## Build the Model
 Once the Variance inflation test has been done,  you can proceed to building the model by selecting the 'Build the Model'.  By default, the model consists of all variables that were not deselected in previous steps. As well, the spatial regions are by default included as a fixed effect.  
   
-![Model formula](images/Tab4_Model_Formula.png){#id .class width=60% height=60%}
+![Model formula](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Model_Formula.png)
   
 The model  results are displayed as a summary table. In this summary, the estimates of the model coefficients are displayed on the logit scale, along with other statistics. Significance of each coefficient is indicated with stars, where * = significance at p=0.05, ** = significance at p=0.01, *** = significance at p=0.001. 
 
-![Model summary table](images/Tab4_Model_Summary.png){#id .class width=60% height=60%}
+![Model summary table](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Model_Summary.png)
   
 Every time a variable is added, the model is re-run, and a new summary table is built.  If you wish to save the results of a particular model, you can save them using the download button.  
   
 ### Stepwise Regression. 
 While you may have predictors that you wish to include,  but it may be difficult to decide which combination of variables is best to use.  In this case, you may use the stepwise variable selection button to choose the most parsimonious set of variables.  The tool uses both forward and backwards stepwise selection, and retains the model with the lowest AIC score. The selected variables will remain checked in the list.  
   
-![Stepwise selection button](images/Tab4_Stepwise_Button.png){#id .class width=30% height=30%}
+![Stepwise selection button](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Stepwise_Button.png)
 
 ### Random effects
 Because the sampling effort in each of the survey regions can often be different, treating thema s a fixed effect may not be the most reliable way to account for regional variations. Instead, it is possible to include spatial regions as a random effect. In this way, oversampling in some areas will not skew results, and the uncertainty in estimates will be properly accounted for. Checking the 'include random effects' box will change the fixed effects to random effects in the model.  
   
-![Random effect button](images/Tab4_Include_Rxf.png){#id .class width=30% height=30%}
+![Random effect button](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab4_Include_Rxf.png)
   
 Note that including random effects in the model will make it much slower to run.  It is best to first run the variable selection before including the random effect term.   
   
@@ -180,30 +180,30 @@ Following fitting of the model, it is important to check whether the model fit i
 ## Assessment
 The 'Assess' tab two a few ways to check the fit of the model.  The first is the residual plot, which shows each of the predicted response values used in the model against the difference between the observed and predicted values.  A model that has equal dispersion of points above and below the line indicates an unbiased fit. 
   
-![Plot of model residuals](images/Tab5_Residplot.png){#id .class width=50% height=50%}
+![Plot of model residuals](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab5_Residplot.png)
   
 We can also look at howthe observed values compare to the fitted values.  With binary variables this can be challenging to intepret, se we can look at observed and predicted values aggregated in survey regions.  Note that because we have included survey regions as a fixed or random effect, we expect that the model will usually perform very well at this aggregated level. 
   
-![Observed verus predicted outcomes aggregated at survey region level](images/Tab5_Obs_vs_pred.png){#id .class width=50% height=50%}
+![Observed versus predicted outcomes aggregated at survey region level](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab5_Obs_vs_pred.png)
 
 
 # Validation
 Another way to evaluate  the predictive power for binomial random variables in a logistic model is to look at the percentage of times the model correctly classifies the response variable.  A Confusion matrix describes the percentage of time the model correctly predicts a true positive or true negative. A better-performing model should have higher true positive and negative rates than false rates. 
   
-![A confusion matrix showing the rate of true positives and negatives](images/Tab5_Confusion.png){#id .class width=50% height=50%}
+![A confusion matrix showing the rate of true positives and negatives](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab5_Confusion.png)
   
 Another way to look at model performance is to examine the receiver-operator curve or ROC.  This curve plots 'Sensitivity' against 'Specificity', which can be described as the rate of false positives (y axis) at each level of true positivity (x axis). An ROC curve that is more convex (or farther from the diagonal) suggests better model performance.  The area under the ROC curve (or AUC) provides a measure of the model accuracy; an AUC of 0.5 means the model cannot predict with any accuracy, while an AUC means it is perfectly accurate.  Values of greater than 0.75 suggest relatively good model performance.    
   
-![The Receiver-Operator Curve](images/Tab5_ROC.png){#id .class width=50% height=50%}
+![The Receiver-Operator Curve](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab5_ROC.png)
   
 ## Cross Validation
 Finally, the goal of small area prediction is to predict data into areas that have not been sampled.  The most effective way to tell whether a model is reliable in this case is to perform croass-validation testing.  Here,  we randonly split the data into sections called 'Folds'.  In each iteration of the cross-validation, one of these folds is excluded from the main data (the testing data), then the remaining data are used to build the model (the training data).  The resulting model is then used to predict the indicator of interest in both sets of data with similar accuracy.  
   
-![Results of the cross validation.  Similar AUC scores in the training and test data indicate the model is relatively stable.](images/Tab5_Cross_Validate.png){#id .class width=50% height=50%}
+![Results of the cross validation.  Similar AUC scores in the training and test data indicate the model is relatively stable.](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab5_Cross_Validate.png)
   
   
 # Prediction
 Now that we have assessed the model, we can use it to predict into the census data using the same predictor variables.  The predictions tab does this,  plotting the predictions at census scale, then survey region scale, then finally with direct estimates.  In the tabular data section,  the predictions are aggregated at both survey and census scales. A bootstrapped 95% confidence interval is also calculated for each region.
   
 
-![Tabular results](images/Tab6_Prediction.png)
+![Tabular results](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab6_Prediction.png)
