@@ -26,7 +26,7 @@ The application consists of different tabs for each stage of the analysis. These
 The landing page provides the gateway to the application features. Use the tabs at the top of the page to access different parts of the application. 
   
 ![/../../img/LandingPage.png](Landing page)
-
+![Landing Page](/vignettes/images/LandingPage.png)
 ***
 
 # Select Data
