@@ -32,7 +32,7 @@ The landing page provides the gateway to the application features. Use the tabs 
 # Select Data
 The Data selection tab allows users to either use sample DHS and survey datasets from Nepal, or to load the their own data.  Currently the application does not allow for formatting of data, so all numerical data must be in a harmonized prior to being entered into the application. 
   
-![Select Data Tab](images/Select_Data.png)
+![Select Data Tab](https://github.com/tomasbird/SAEpackage/blob/main/img/Select_Data.png)
   
 For a detailed description of the harmonization process, see ____.: At minimum,  
 
@@ -50,15 +50,16 @@ Survey and census data each have their own tabs to assist with data loading.  By
 ## Survey tab
 Survey data should include three different types of data:  the indicator of interest,  a column for the names of the survey regions used and additional columns for variables that will be used in the predictive model.  If loading an external file, uncheck the 'Use Nepal Data' box and click on the 'choose a .csv file' box to select a file.
 
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Tab.png](The Survey tab shows options for selecting or uploading data)
+![The Survey tab shows options for selecting or uploading data](https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Tab.png)
 
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Load_Survey.png](The load button for survey data lets you choose datasets on your computer)
+![The load button for survey data lets you choose datasets on your computer(https://github.com/tomasbird/SAEpackage/blob/main/img/Load_Survey.png)
 
 
 Once you have selected a file, it should appear at the bottom of the page.  
   
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Table.png](Display of the Survey Table)
+![Display of the Survey Table](/img/Survey_Table.png)
 
+https://github.com/tomasbird/SAEpackage/blob/main
 Next, select a shapefile representing the survey regions.  
 
 ![https://github.com/tomasbird/SAEpackage/blob/main/img/Choose_Census.png](Dialogue for census shapefile selection)
