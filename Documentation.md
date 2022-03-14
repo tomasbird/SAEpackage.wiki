@@ -25,13 +25,9 @@ The application consists of different tabs for each stage of the analysis. These
 # Landing Page
 The landing page provides the gateway to the application features. Use the tabs at the top of the page to access different parts of the application. 
   
+x
 
-
-![Landing page](/../../img/LandingPage.png)
-
-![Landing Page](/vignettes/images/LandingPage.png)
-
-![test test](https://github.com/tomasbird/SAEpackage/blob/main/img/Census_Tab.png)
+![SAE Application Landing Page](https://github.com/tomasbird/SAEpackage/blob/main/img/LandingPage.png)
 ***
 
 # Select Data
