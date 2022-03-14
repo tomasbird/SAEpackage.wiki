@@ -32,7 +32,7 @@ The landing page provides the gateway to the application features. Use the tabs 
 # Select Data
 The Data selection tab allows users to either use sample DHS and survey datasets from Nepal, or to load the their own data.  Currently the application does not allow for formatting of data, so all numerical data must be in a harmonized prior to being entered into the application. 
   
-![Select Data Tab](images/Select_Data.png){#id .class width=70% height=70%}
+![Select Data Tab](images/Select_Data.png)
   
 For a detailed description of the harmonization process, see ____.: At minimum,  
 
@@ -44,8 +44,7 @@ Code used to conduct harmonization are included in the appendix.
 
 Survey and census data each have their own tabs to assist with data loading.  By default, data from Nepal will load, as the 'Use Nepal data' checkbox will be checked. To use other data, uncheck this box.
   
-  
-![https://github.com/tomasbird/SAEpackage/blob/main/img/Use_Nepal.png](Checkbox for loading data from Nepal)
+![Checkbox for loading data from Nepal](https://github.com/tomasbird/SAEpackage/blob/main/img/Use_Nepal.png)
 
 
 ## Survey tab
