@@ -52,7 +52,7 @@ Survey data should include three different types of data:  the indicator of inte
 
 ![The Survey tab shows options for selecting or uploading data](https://github.com/tomasbird/SAEpackage/blob/main/img/Survey_Tab.png)
 
-![The load button for survey data lets you choose datasets on your computer(https://github.com/tomasbird/SAEpackage/blob/main/img/Load_Survey.png)
+![The load button for survey data lets you choose datasets on your computer](https://github.com/tomasbird/SAEpackage/blob/main/img/Load_Survey.png)
 
 
 Once you have selected a file, it should appear at the bottom of the page.  
@@ -92,7 +92,6 @@ After the survey data are loaded, Census data should be loaded in a similar way.
 ![The census spatial area selection menu looks in the census data columns](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Census_Spatial.png)
     
 Users then can select the predictor variables that will be. Note that only predictors that appear in both survey and census data can be selected. To reduce confusion, it is best that the loaded data only include variables that will be relevant to the analysis. However, these variables can be removed later if they are not needed.
-  
   
 ![Select predictor variables](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Predictors.png){#id .class width=30% height=30%}
   
