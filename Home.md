@@ -1,32 +1,28 @@
 
 # Introduction
 
-This document provides an introduction the the UNFPA small area estimation application.  Small area estimation is a statistical method often used to combine high-resolution census data with 
+Small area estimation is a statistical method often used to combine high-resolution census data with 
 subject-specific but lower-resolution household surveys. This application provides a user-friendlty interface for conducting a small-area estimation analysis. It includes an interface for loading numerical census 
-and survey data, as well as shapefiles for display of results.  Users are directed to choose the relevant indicatorsfrom survey data, as well as variables that are common to both survey and census data as a basis for building a linear model. The application presents methods for checking the suitability of variables for modeling.  When the user has constructed a suitable model, the app allows for diagnostic testing of model results and finally prediction of the results into relevant census units. Users can export analytic steps as tabular or figure results.
+and survey data, as well as shapefiles for display of results.  Users are directed to choose the relevant indicators from survey data, as well as variables that are common to both survey and census data as a basis for building a linear model. The application presents methods for checking the suitability of variables for modelling.  When the user has constructed a model, the app allows for diagnostic testing of model fit and finally prediction of the results into relevant census units. Users can export analytic steps as tabular or figure results.
 
+The methods used in this application were described by the UNFPA's Small Area Estimation Guidance, which is currently in press. 
   
 ***
-  
-# Background
-The methods used in this application were described by the UNFPA's Small Area Estimation Guidance.  
-  
 
-## Analytic Approach
-Population demographic data found in international household surveys often use binary responses to estimate prevalence rates in populations. Because of this, the application uses a logistic regression modeling approach.  In addition, the distribution of effort in population health surveys is not equal within the regions, meaning that over-representation of sampling effort in some areas may bias results in others. For this reason, the application allows for use of a random effects model. 
-
-At present, the app is not suitable for continuous response variables. Future iterations may provide this functionality. 
+## Modeling approach
+Population demographic data found in international household surveys often use binary responses to estimate prevalence rates in populations. Because of this, the application uses a logistic regression modeling approach.  In addition, the distribution of effort in population health surveys is not equal within the regions, meaning that over-representation of sampling effort in some areas may bias results in others. For this reason, the application allows for use of a random effects model. At present, the app is not suitable for continuous or integer response variables. Future iterations may provide this functionality. 
   
 ## How to use the application
-The application consists of different tabs for each stage of the analysis. These include selecting and comparing data, Setup of the models, model assessment and finally prediction. Under each tab, simple directions allow the user to control outputs and download results. Note that the contents of each tab depend on the previous tab results, so errors in data setup will propogate through the application and may result in error messages instead of expected results. 
+The application consists of different tabs for each stage of the analysis. These include selecting and comparing data, setup of the models, model assessment and finally prediction. Under each tab, simple directions allow the user to control outputs and download results. Note that the contents of each tab depend on the previous tab results, so errors in data setup will propagate through the application and may result in error messages instead of expected results. 
   
 ***
 
 # Landing Page
 The landing page provides the gateway to the application features. Use the tabs at the top of the page to access different parts of the application. 
   
-
 ![SAE Application Landing Page](https://github.com/tomasbird/SAEpackage/blob/main/img/LandingPage.png)
+
+
 ***
 
 # Select Data
@@ -34,7 +30,7 @@ The Data selection tab allows users to either use sample DHS and survey datasets
   
 ![Select Data Tab](https://github.com/tomasbird/SAEpackage/blob/main/img/Select_Data.png)
   
-For a detailed description of the harmonization process, see ____.: At minimum,  
+For a detailed description of the harmonisation process, see ____.: At minimum,  
 
 1. Item. Survey and census data must share exactly the same variable names
 2. Item. Variables that are common between survey and census must have the same definitions.  For example, categorical variables must have the same number of classes, and these classes must be identical between the two sources
