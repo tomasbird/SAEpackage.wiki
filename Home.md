@@ -30,13 +30,13 @@ The Data selection tab allows users to either use sample DHS and survey datasets
   
 ![Select Data Tab](https://github.com/tomasbird/SAEpackage/blob/main/img/Select_Data.png)
   
-For a detailed description of the harmonisation process, see ____.: At minimum,  
+For a detailed description of the harmonisation process using IPUMS and DHS data, see the wiki in this repository. At minimum,  
 
 1. Item. Survey and census data must share exactly the same variable names
 2. Item. Variables that are common between survey and census must have the same definitions.  For example, categorical variables must have the same number of classes, and these classes must be identical between the two sources
 3. Item. Variables must have roughly similar distributions between census and survey datasets. 
 
-Code used to conduct harmonization are included in the appendix.    
+Code used to conduct harmonisation are included in the appendix.    
 
 Survey and census data each have their own tabs to assist with data loading.  By default, data from Nepal will load, as the 'Use Nepal data' checkbox will be checked. To use other data, uncheck this box.
   
@@ -60,8 +60,7 @@ Next, select a shapefile representing the survey regions.
 
 ![Dialogue for census shapefile selection](https://github.com/tomasbird/SAEpackage/blob/main/img/Choose_Census.png)
 
- 
-At present, only ESRI shapefiles are accepted.  it is also important that when selecting the shapefile,  all associated files are selected. Once a shapefile has been loaded it should appear at the top of the page. Note also that census shapefiles can take a lot longer to load as they contain more detail.
+At present, only ESRI shapefiles are accepted.  It is also important that when selecting the shapefile,  all associated files are selected. Once a shapefile has been loaded it should appear at the top of the page. Note also that census shapefiles can take a lot longer to load as they contain more detail.
   
 ![Selecting all files for uploading a shapefile](https://github.com/tomasbird/SAEpackage/blob/main/img/Select_Shapefile.png)
   
@@ -89,7 +88,7 @@ After the survey data are loaded, Census data should be loaded in a similar way.
     
 Users then can select the predictor variables that will be. Note that only predictors that appear in both survey and census data can be selected. To reduce confusion, it is best that the loaded data only include variables that will be relevant to the analysis. However, these variables can be removed later if they are not needed.
   
-![Select predictor variables](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Predictors.png){#id .class width=30% height=30%}
+![Select predictor variables](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab2_Select_Predictors.png)
   
 ***
    
@@ -98,10 +97,9 @@ Predictive modeling of small areas based on survey data relies on the assumption
   
    
 ## Correlations
-A simple way to check whether the two data types are related is to look at how closely they are correlated.  This can be difficult to do with binary data, so we aggregate these data at the level of survey regions and visualize as a scatterplot.  By default these correlations are only shown for variables checked in the 'Data Selection' tab.  
+A simple way to check whether the two data types are related is to look at how closely they are correlated.  This can be difficult to do with binary data, so we aggregate these data at the level of survey regions and visualise as a scatterplot.  By default these correlations are only shown for variables checked in the 'Data Selection' tab.  
 
-When opening the **Compare data** Tab, the first tab displays a scatterplot of the correlations between data variables. These plots are based on data aggregated at the survey region level. Variables that appear linearly correlated between survey and census shold be considered for inclusion in the model. Those that are not should be excluded, unless there is some reason to explicitly include them.
-  
+When opening the **Compare data** Tab, the first tab displays a scatterplot of the correlations between data variables. These plots are based on data aggregated at the survey region level. Variables that appear linearly correlated between survey and census should be considered for inclusion in the model. Those that are not should be excluded, unless there is some reason to explicitly include them.
   
 ![Scatterplot of distributions of variables at survey region level](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab3_Compare_Distributions.png){#id .class width=50% height=50%}
   
@@ -110,7 +108,7 @@ When opening the **Compare data** Tab, the first tab displays a scatterplot of t
 For a closer look at individual predictors, in the distributions tab we look more closely at the distributions of individual variables to see how different levels of each variable correlate. Use the drop-down menu to select which variable to view. Here we can look more closely at the different levels of each variable. 
   
   
-![Barplots and scatterplots of individual variables](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab3_Barplot_Scatterplot.png){#id .class width=50% height=50%}
+![Barplots and scatterplots of individual variables](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab3_Barplot_Scatterplot.png)
   
    
 ## Spatial
