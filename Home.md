@@ -114,7 +114,7 @@ For a closer look at individual predictors, in the distributions tab we look mor
 ## Spatial
 Finally, it's important that the spatial distribution of effort is similar in survey and census data. The map in the spatial section shows the relative effort applied in each survey region. 
   
-![Spatial distribution of sampling effort](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab3_Spatial_Distribution.png){#id .class width=50% height=50%}
+![Spatial distribution of sampling effort](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab3_Spatial_Distribution.png)
 
 *** 
   
@@ -190,7 +190,7 @@ Another way to look at model performance is to examine the receiver-operator cur
 ![The Receiver-Operator Curve](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab5_ROC.png)
   
 ## Cross Validation
-Finally, the goal of small area prediction is to predict data into areas that have not been sampled.  The most effective way to tell whether a model is reliable in this case is to perform croass-validation testing.  Here,  we randonly split the data into sections called 'Folds'.  In each iteration of the cross-validation, one of these folds is excluded from the main data (the testing data), then the remaining data are used to build the model (the training data).  The resulting model is then used to predict the indicator of interest in both sets of data with similar accuracy.  
+Finally, the goal of small area prediction is to predict data into areas that have not been sampled.  The most effective way to tell whether a model is reliable in this case is to perform cross-validation testing.  Here,  we randomly split the data into sections called 'Folds'.  In each iteration of the cross-validation, one of these folds is excluded from the main data (the testing data), then the remaining data are used to build the model (the training data).  The resulting model is then used to predict the indicator of interest in both sets of data with similar accuracy.  
   
 ![Results of the cross validation.  Similar AUC scores in the training and test data indicate the model is relatively stable.](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab5_Cross_Validate.png)
   
@@ -200,3 +200,8 @@ Now that we have assessed the model, we can use it to predict into the census da
   
 
 ![Tabular results](https://github.com/tomasbird/SAEpackage/blob/main/img/Tab6_Prediction.png)
+
+
+# Conclusion
+With this process, it is possible to create models for a wide variety of indicator variables found in DHS surveys, using predictor variables found in both census and survey data. While this is potentially useful for a wide variety of indicators, it is important to remember several things about these models. First, the models are only as good as the data used to fit them, so it is important that DHS and Census data be used together only if it is reasonably certain that they represent the same population.  When the two sources are greater than 5 years apart,  it may be inadvisable to rely on the results too much. Second,  not all indicators will result in a good model fit, so it is important to check the validity of each model.  Finally, some modelling approaches are more reliable than others in terms of accurately characterising the true uncertainty in model results and their predictions.  We hope to update this application with additional methods as opportunity arises. 
+
