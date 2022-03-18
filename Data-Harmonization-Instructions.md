@@ -322,6 +322,8 @@ compare_categories(ipums_data = "sl2015_ipums", ipums_var = "SL2015A_RELIG",
 ```
 \fontsize{11}{11}
 
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_4a_wiki.png]]
+
 We find that `SL2015A_RELIG` has more categories than `V130`, so the main harmonization task in this particular instance will be to consolidate the categories of `SL2015A_RELIG` to match those of `V130`.
 
 I suggest moving out of `RStudio` temporarily and aligning these categories in the Excel workbook `[Country name] Harmonization - Recodes.xlsx` from Step 3D. The finished product can be seen below:
@@ -385,7 +387,8 @@ Finally, check your work by generating a weighted frequency table of the harmoni
 freq_RELIGR = fre(sl2015_ipums$SL2015A_RELIGR, weight = sl2015_ipums$PERWT)
 print(freq_RELIGR[,c(1:2, 4)])
 ```
-\fontsize{11}{11}
+
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_4b_wiki_1.png]]
 
 We have successfully created the harmonized IPUMS variable for `religion`, and we can basically apply the same procedures to create the harmonized DHS variable. First, we save a copy of the weighted frequency table:
 \fontsize{9}{11}
@@ -420,7 +423,7 @@ Finally, we generate a weighted frequency table for the harmonized DHS variable:
 V130R_freq = fre(sl2019_dhs_ir$V130R, weight = sl2019_dhs_ir$V005R, drop_unused_labels = FALSE)
 print(V130R_freq[,c(1:2, 4)])
 ```
-\fontsize{11}{11}
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_4b_wiki_2.png]]
 
 
 
