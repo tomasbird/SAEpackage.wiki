@@ -6,7 +6,7 @@ To motivate the technical instructions in this manual, we consider a case study 
 
 The diagram below provides a visual overview of the data harmonization procedure that we introduce in this manual:
 
-Data Harmonization Flowchart.png
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/Data Harmonization Flowchart.png]]
 
 
 
@@ -19,9 +19,8 @@ Data Harmonization Flowchart.png
 
 Navigate to the IPUMS International homepage (https://international.ipums.org/international):
 
-```{r, out.width = "72%", fig.align = "center", echo = FALSE}
-knitr::include_graphics("manual_step_1a.png")
-```
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_1a.png]]
+
 
 If this is your first time downloading data from IPUMS International, you will need to register for an account by clicking the blue "Register" button. If you already have an IPUMS International account, click the "Log In" button in the top right corner of the page.
 
@@ -53,9 +52,8 @@ Navigate to IPUMS International's GIS boundary files page (https://international
 
 Navigate to the DHS homepage (https://dhsprogram.com):
 
-```{r, out.width = "72%", fig.align = "center", echo = FALSE}
-knitr::include_graphics("manual_step_1b.png")
-```
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_1b.png]]
+
 
 Click on "Login" at the top of the page. If this is your first time downloading DHS data, you will need to register for a new account. If you have downloaded DHS data before, you can log into your existing account.
 
@@ -79,9 +77,8 @@ After downloading the data, the first step is to identify which DHS indicator(s)
 
 At this stage, it is helpful to note the name(s) of the DHS variable(s) that can be used to construct these indicator(s). Each variable name is a string of capital letters and numbers, usually beginning with "V". These variable names can be identified using the Guide to DHS Statistics page (https://dhsprogram.com/Data/Guide-to-DHS-Statistics/index.cfm) on the DHS website:
 
-```{r, out.width = "72%", fig.align = "center", echo = FALSE}
-knitr::include_graphics("manual_step_2a.png")
-```
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_2a.png]]
+
 
 You can also identify the variable names later, after you load the DHS data into `R` in Step 3C.
 
@@ -117,9 +114,8 @@ Note that this list is just a starting point — you may find other variables wi
 
 Just like in Step 2A, it is helpful at this stage to identify the names corresponding to these predictor variables in both the DHS and IPUMS samples. For the DHS data, these variable names can be identified using the Guide to DHS Statistics page (https://dhsprogram.com/Data/Guide-to-DHS-Statistics/index.cfm) on the DHS website — see the screenshot in Step 2A. For the IPUMS data, the variable names can be identified via the variable list for your sample on the IPUMS International website (e.g., https://international.ipums.org/international-action/variables/samples?id=sl2015a):
 
-```{r, out.width = "72%", fig.align = "center", echo = FALSE}
-knitr::include_graphics("manual_step_2b.png")
-```
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_2b.png]]
+
 
 You can also confirm the variable names for your predictors after you load the IPUMS and DHS data into `R` in Steps 3B and 3C, respectively.
 
@@ -301,7 +297,8 @@ sl_harmonization_output = createWorkbook()
 
 Next, in Excel, create a blank workbook called `[Country name] Harmonization - Recodes.xlsx`. You will use this to stay organized during the process of category harmonization. Each sheet of this workbook should look something like the following:
 
-![](manual_step_3d.png)
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_3d.png]]
+
 
 Finally, create a document to take notes, either in Microsoft Word, Google Docs, or your preferred note-taking software. Aligning the categories of different variables between the IPUMS and DHS samples requires some decision making, so you will want a space to jot down your justifications for these decisions.
 
@@ -329,7 +326,8 @@ We find that `SL2015A_RELIG` has more categories than `V130`, so the main harmon
 
 I suggest moving out of `RStudio` temporarily and aligning these categories in the Excel workbook `[Country name] Harmonization - Recodes.xlsx` from Step 3D. The finished product can be seen below:
 
-![](manual_step_4a.png)
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_4a.png]]
+
 
 A couple things to note:
 
@@ -464,7 +462,8 @@ saveWorkbook(sl_harmonization_output, file = "Sierra Leone harmonization - Outpu
 
 After completing these steps, the "Religion" sheet in `[Country name] Harmonization - Output.xlsx` will look like this:
 
-![](manual_step_4c.png)
+[[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_4c.png]]
+
 
 We can see that the IPUMS variables appear on the left, with the harmonized variable `SL2015A_RELIGR` on top and the original variable `SL2015A_RELIG` on the bottom. The DHS variables appear on the right, with the harmonized variable `V130R` on top and the original variable `V130` on the bottom.
 
