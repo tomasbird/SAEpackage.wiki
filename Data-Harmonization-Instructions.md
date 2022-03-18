@@ -124,7 +124,7 @@ In some cases, one variable in either the IPUMS or DHS sample may be comparable 
 You will also need to harmonize the survey area variable, which is typically the first IPUMS administrative level. This variable should, by the principles of SAE, appear in both the DHS sample and the IPUMS sample. In the case of Sierra Leone, district is the survey area variable.
 
 I would suggest making a spreadsheet to keep track of the variable names from each sample. Here is a short example for the Sierra Leone data:
-\fontsize{9}{11}
+
 ```{r message = FALSE, warning = FALSE, echo = FALSE}
 library(knitr)
 
@@ -137,7 +137,7 @@ example = data.frame(var = c("Age", "Marital status", "Educational attainment",
 
 kable(example, col.names = c("Variable", "DHS", "IPUMS"), align = "c")
 ```
-\fontsize{11}{11}
+
 
 At this stage, you should also identify the census area variable, which is typically the second IPUMS administrative level. By the principles of SAE, this variable should appear in the IPUMS sample, but not the DHS sample. Thus, you cannot harmonize the census area across the two samples, but it is worthwhile to identify the variable name associated with it. In the case of Sierra Leone, chiefdom is the census area variable.
 
@@ -175,7 +175,7 @@ If you do not already have `R` and `RStudio` downloaded on your computer, you wi
 
 Before reading in the data sets you downloaded in Step 1, load the following packages into `R` using the `library()` function.
 
-\fontsize{9}{11}
+
 ```{r warning = FALSE, eval = FALSE}
 library(foreign)
 library(tibble)
@@ -184,7 +184,7 @@ library(expss)
 library(dplyr)
 library(openxlsx)
 ```
-\fontsize{11}{11}
+
 
 Note: If you have not previously one or more of these packages, you will need to install them using the `install.packages()` function (e.g., `install.packages(`"foreign"`)`).
 
@@ -195,14 +195,12 @@ We will also make use of four user-defined functions that are designed to clean 
 ## Step 3B: IPUMS data preparation
 
 First, identify the path to the IPUMS data file you downloaded in Step 1A:
-\fontsize{9}{11}
+
 ```{r warning = FALSE, eval = FALSE}
 path_ipums = "~/_OriginalData/SierraLeoneIPUMS2015/sl2015a_ipums.sav"
 ```
-\fontsize{11}{11}
 
 Next, store the IPUMS data file as a data frame. It may be helpful to store an original version of the data frame and make a copy for your actual analysis:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 # Store original
 sl2015_ipums_orig = read.spss(path_ipums, to.data.frame = TRUE)
@@ -210,17 +208,13 @@ sl2015_ipums_orig = read.spss(path_ipums, to.data.frame = TRUE)
 # Make copy
 sl2015_ipums = sl2015_ipums_orig
 ```
-\fontsize{11}{11}
 
 If you'd like, you can use the `View()` and `colnames()` functions to view a list of the names of all of the variables in the IPUMS data frame. This may be helpful if you did not identify the names of all of your predictor variables in Step 2B.
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 View(colnames(sl2015_ipums))
 ```
-\fontsize{11}{11}
 
 For the Sierra Leone data, it is necessary to convert age to a numeric variable, as it was categorical by default. This is an example of a country-specific data cleaning task. You may not need to do this for other countries, but you may also find that adjustments need to be made for other variables.
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 levels(sl2015_ipums$SL2015A_AGE)[1:3] = c("0", "1", "2")
 
@@ -228,30 +222,24 @@ levels(sl2015_ipums$SL2015A_AGE)[which(levels(sl2015_ipums$SL2015A_AGE) == "101+
 
 sl2015_ipums$SL2015A_AGE = as.numeric(sl2015_ipums$SL2015A_AGE) - 1
 ```
-\fontsize{11}{11}
 
 Finally, filter the data frame to obtain the target population identified in Step 2C. You may need to explore the data frame a bit to figure out how to do this.
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 sl2015_ipums = sl2015_ipums[(sl2015_ipums$SL2015A_SEX == "Female" & 
                                sl2015_ipums$SL2015A_AGE >= 15 & sl2015_ipums$SL2015A_AGE <= 49 &
                                sl2015_ipums$SL2015A_HHTYPE == "Household"),]
 ```
-\fontsize{11}{11}
 
 
 
 ## Step 3C: DHS data preparation
 
 Here, we essentially reapply the procedures from Step 3B for the DHS sample. First, identify the path to the DHS data file you downloaded in Step 1B:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 path_dhs = "~/_OriginalData/SierraLeoneDHS2019/SL_2019_DHS_10012021_1417_61748/SLIR7ASV/SLIR7AFL.SAV"
 ```
-\fontsize{11}{11}
 
 Next, store the DHS data file as a data frame. Again, it may be helpful to store an original version of the data frame and make a copy for your actual analysis:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 # Store original
 sl2019_dhs_ir_orig = read.spss(path_dhs, to.data.frame = TRUE)
@@ -259,19 +247,15 @@ sl2019_dhs_ir_orig = read.spss(path_dhs, to.data.frame = TRUE)
 # Make copy
 sl2019_dhs_ir = sl2019_dhs_ir_orig
 ```
-\fontsize{11}{11}
 
 If you'd like, you can use the `View()` and `attr()` functions to view a list of the names of all of the variables in the DHS data frame. This may be helpful if you did not identify the names of your indicator(s) of interest in Step 2A or your DHS predictors in Step 2B.
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 View(attr(sl2019_dhs_ir, "variable.labels"))
 ```
-\fontsize{11}{11}
 
 At this point, you may need to clean the data and/or filter it in some way to obtain the target population, much like we did in Step 3B. For the DHS data from Sierra Leone, neither of these tasks were necessary.
 
 Next, you will need to rescale the individual sample weight variable (`V005`) by dividing it by 1,000,000. Then use the user-defined function `new_var_label()` to assign a label to the new weight variable. This new variable label should be the original label concatenated with "(recode)".
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 # Rescale sample weight
 sl2019_dhs_ir$V005R = sl2019_dhs_ir$V005/1000000
@@ -280,7 +264,6 @@ sl2019_dhs_ir$V005R = sl2019_dhs_ir$V005/1000000
 sl2019_dhs_ir = new_var_label(sl2019_dhs_ir,
                               "Women's individual sample weight (6 decimals) (recode)")
 ```
-\fontsize{11}{11}
 
 
 
@@ -289,11 +272,9 @@ sl2019_dhs_ir = new_var_label(sl2019_dhs_ir,
 The final step before beginning the harmonization process is to create some supporting documents that will help you along the way.
 
 First, in Excel, create a blank workbook called `[Country name] Harmonization - Output.xlsx`. You will send weighted frequency tables of the harmonized variables to this workbook in Step 4. Also, in `R`, use the `createWorkbook()` function to create an empty object that will help you send the harmonized output to Excel.
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 sl_harmonization_output = createWorkbook()
 ```
-\fontsize{11}{11}
 
 Next, in Excel, create a blank workbook called `[Country name] Harmonization - Recodes.xlsx`. You will use this to stay organized during the process of category harmonization. Each sheet of this workbook should look something like the following:
 
@@ -314,13 +295,11 @@ Finally, create a document to take notes, either in Microsoft Word, Google Docs,
 The easiest way to demonstrate the harmonization process is through specific examples, so we will describe the harmonization of the `religion` variable for the Sierra Leone data. It is reasonable to assume that a woman's religion might influence her use of and/or demand for contraception, so we would like to include `religion` in our models for the three DHS indicators.
 
 In Step 2B, we identified `V130` as the religion variable from the DHS sample and `SL2015A_RELIG` as the religion variable from the IPUMS sample. First, as an exploratory task, we use the user-defined function `compare_categories()` to run a quick weighted tabulation on these two variables. Note that we use the individual sample weights `V005R` and `PERWT` to weight the DHS and IPUMS samples, respectively.
-\fontsize{9}{11}
 ```{r warning = FALSE}
 compare_categories(ipums_data = "sl2015_ipums", ipums_var = "SL2015A_RELIG",
                    ipums_weight = "PERWT", dhs_data = "sl2019_dhs_ir",
                    dhs_var = "V130", dhs_weight = "V005R")
 ```
-\fontsize{11}{11}
 
 [[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_4a_wiki.png]]
 
@@ -344,14 +323,11 @@ Harmonizing `SL2015A_RELIG` and `V130` is relatively straightforward. The six Ch
 ## Step 4B: Create harmonized IPUMS and DHS variables
 
 Now we will move back into `RStudio` and create the harmonized variables for both IPUMS and DHS. First, use the `fre()` function from the `expss` package to save a copy of the weighted frequency table from above:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 freq_RELIG = fre(sl2015_ipums$SL2015A_RELIG, weight = sl2015_ipums$PERWT)
 ```
-\fontsize{11}{11}
 
 Next, use the `factor()` and `ifelse()` functions to create the harmonized IPUMS variable. If you are unfamiliar with these functions, you can check out their respective help pages here (https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/factor) and here (https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/ifelse). We suggest naming the new variable `SL2015A_RELIGR`, which is just the original variable name with the letter "R" appended ("R" stands for "recode").
-\fontsize{9}{11}
 ```{r warning = FALSE}
 sl2015_ipums$SL2015A_RELIGR = 
   factor(ifelse(sl2015_ipums$SL2015A_RELIG == "Catholic" |
@@ -370,19 +346,15 @@ sl2015_ipums$SL2015A_RELIGR =
                              "Other", NA))),
         levels = c("Christian", "Islam", "Other"))
 ```
-\fontsize{11}{11}
 
 The general idea behind these lines of code is as follows: If an individual is labeled as "Catholic", "Anglican", "Methodist", "Seventh-day Adventists (SDA)", "Pentecostal", and "Other Christian" in the original variable, assign them to a category called "Christian" in the harmonized variable. If they are in the "Islam" category in the original variable, assign them to a category called "Christian" in the harmonized variable. If they are assigned to "Bahai", "Traditional", "Other", or "No religion" in the original variable, assign them to "Other" in the harmonized variable. If any individuals are not covered by these three rules, mark them as missing (`NA`). (Note that no cases should be missing in the harmonized variable — if you notice any `NA` cases when tabulating the harmonized variable, you should go back and fix this issue.)
 
 Next, use the user-defined function `new_var_label()` to assign a variable label to `SL2015A_RELIGR`. We suggest using a standard convention variable label where you simply append "(recode)" to the original variable label:
-\fontsize{9}{11}
 ```{r warning = FALSE}
 sl2015_ipums = new_var_label(sl2015_ipums, "Religion (recode)")
 ```
-\fontsize{11}{11}
 
 Finally, check your work by generating a weighted frequency table of the harmonized IPUMS variable:
-\fontsize{9}{11}
 ```{r warning = FALSE}
 freq_RELIGR = fre(sl2015_ipums$SL2015A_RELIGR, weight = sl2015_ipums$PERWT)
 print(freq_RELIGR[,c(1:2, 4)])
@@ -391,14 +363,11 @@ print(freq_RELIGR[,c(1:2, 4)])
 [[https://github.com/tomasbird/SAEpackage/blob/main/img/manual_step_4b_wiki_1.png]]
 
 We have successfully created the harmonized IPUMS variable for `religion`, and we can basically apply the same procedures to create the harmonized DHS variable. First, we save a copy of the weighted frequency table:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 V130_freq = fre(sl2019_dhs_ir$V130, weight = sl2019_dhs_ir$V005R, drop_unused_labels = FALSE)
 ```
-\fontsize{11}{11}
 
 Next, we use `factor()` and `ifelse()` to create the harmonized variable, which we name `V130R`. We also add a variable label for `V130R`:
-\fontsize{9}{11}
 ```{r warning = FALSE}
 # Create harmonized DHS variable
 sl2019_dhs_ir$V130R = factor(ifelse(sl2019_dhs_ir$V130 == "Christian",
@@ -415,10 +384,8 @@ sl2019_dhs_ir$V130R = factor(ifelse(sl2019_dhs_ir$V130 == "Christian",
 # Add variable label
 sl2019_dhs_ir = new_var_label(sl2019_dhs_ir, "Religion (recode)")
 ```
-\fontsize{11}{11}
 
 Finally, we generate a weighted frequency table for the harmonized DHS variable:
-\fontsize{9}{11}
 ```{r warning = FALSE}
 V130R_freq = fre(sl2019_dhs_ir$V130R, weight = sl2019_dhs_ir$V005R, drop_unused_labels = FALSE)
 print(V130R_freq[,c(1:2, 4)])
@@ -430,14 +397,11 @@ print(V130R_freq[,c(1:2, 4)])
 ## Step 4C: Write harmonization output to Excel
 
 Now that we have created the harmonized variables for both the IPUMS data and the DHS data, we can organize our work in the Excel workbook `[Country name] Harmonization - Output.xlsx` that you created in Step 3D. Use the `addWorksheet()` function from the `openxlsx` package to create a new sheet called "Religion" within your workbook:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 addWorksheet(sl_harmonization_output, "Religion")
 ```
-\fontsize{11}{11}
 
 Next, use the user-defined functions `write_ipums_output()` and `write_dhs_output()` to paste the weighted frequency tables for the harmonized IPUMS and DHS variables into this Excel sheet:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 write_ipums_output(workbook_name = sl_harmonization_output,
                    sheet_name = "Religion",
@@ -453,15 +417,12 @@ write_dhs_output(workbook_name = sl_harmonization_output,
                  dhs_freq_tables = list(V130R_freq, V130_freq),
                  output_start_row = 1)
 ```
-\fontsize{11}{11}
 
 Finally, use the `saveWorkbook()` function to save your Excel file:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 saveWorkbook(sl_harmonization_output, file = "Sierra Leone harmonization - Output.xlsx",
              overwrite = TRUE)
 ```
-\fontsize{11}{11}
 
 After completing these steps, the "Religion" sheet in `[Country name] Harmonization - Output.xlsx` will look like this:
 
@@ -492,7 +453,6 @@ For the religion example above, if there were unknown cases in either `SL2015A_R
 At this stage, you should also create variables for your DHS indicators of interest (if they are not already in a suitable format in the DHS data set). You can use the same procedures described in Steps 4A through 4C above, although you will not have to worry about the IPUMS-related steps.
 
 For example, we used the following code to create the variable for any contraceptive use, which was one of the three indicators of interest for the Sierra Leone case study:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 ### Step 4A
 
@@ -535,7 +495,6 @@ write_dhs_output(workbook_name = sl_harmonization_output,
 saveWorkbook(sl_harmonization_output, file = "Sierra Leone harmonization - Output.xlsx",
              overwrite = TRUE)
 ```
-\fontsize{11}{11}
 
 One important thing to note here: In order to be compatible with the SAE app, the harmonized variable should be binary with values `0` or `1`. For example, in the variable above that records whether the woman used any contraceptive method, a value of `1` indicates that she did, while a value of `0` indicates that she did not.
 
@@ -563,7 +522,6 @@ First, create a data frame containing the following variables in the following o
 - All of the other variables you harmonized in Step 4
 
 For Sierra Leone, we used the following code to create this data frame:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 sl_harmonized_ipums = data.frame(sl2015_ipums$GEO1ALT_SL2015R, sl2015_ipums$GEO2ALT_SL2015R,
                                  sl2015_ipums$SL2015A_AGER1, sl2015_ipums$SL2015A_MARSTR,
@@ -578,10 +536,8 @@ sl_harmonized_ipums = data.frame(sl2015_ipums$GEO1ALT_SL2015R, sl2015_ipums$GEO2
                                  sl2015_ipums$SL2015A_LITR, sl2015_ipums$SL2015A_SMOKER,
                                  sl2015_ipums$SL2015A_OCCR)
 ```
-\fontsize{11}{11}
 
 Next, assign simpler names to the harmonized variables by renaming the columns of this data frame. For example, instead of the harmonized IPUMS and DHS variables for marital status being named `sl2015A_MARSTR` and `V501R`, we will rename them both as `marst`.
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 colnames(sl_harmonized_ipums) = c("REGNAME", "ADMIN_NAME",
                                   "age", "marst", "edattain", "chsurv",
@@ -591,16 +547,13 @@ colnames(sl_harmonized_ipums) = c("REGNAME", "ADMIN_NAME",
                                   "fuelcook", "ethnicity", "literacy",
                                   "tobacco", "occupation")
 ```
-\fontsize{11}{11}
 
 Note: In order to be compatible with the SAE app, the new names of the survey area and census area must match their names in the DHS and IPUMS shapefiles, respectively. For Sierra Leone, the district variable in the DHS shapefile is called `REGNAME` and the chiefdom variable in the IPUMS shapefile is called `ADMIN_NAME`. Thus, we have to use these names instead of something more digestible like "district" and "chiefdom".
 
 Finally, use the `write.csv()` function to send the harmonized IPUMS data set to a .csv file:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 write.csv(sl_harmonized_ipums, file = "sl_harmonized_ipums.csv", row.names = FALSE)
 ```
-\fontsize{11}{11}
 
 
 
@@ -615,7 +568,6 @@ We repeat the procedures from Step 5A for the harmonized DHS variables. First, c
 - All of the other variables you harmonized in Step 4
 
 For Sierra Leone, we used the following code to create this data frame:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 sl_harmonized_dhs = data.frame(sl2019_dhs_ir$V001, sl2019_dhs_ir$V005R,
                                sl2019_dhs_ir$V313R1, sl2019_dhs_ir$V313R2,
@@ -632,10 +584,8 @@ sl_harmonized_dhs = data.frame(sl2019_dhs_ir$V001, sl2019_dhs_ir$V005R,
                                sl2019_dhs_ir$V155R, sl2019_dhs_ir$V463ZR,
                                sl2019_dhs_ir$V717R)
 ```
-\fontsize{11}{11}
 
 Next, just like in Step 5A, assign simpler names to the harmonized variables by renaming the columns of this data frame:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 colnames(sl_harmonized_dhs) = c("cluster_number", "weight", "contraceptive_any",
                                 "contraceptive_modern", "unmet_need", "REGNAME", "age", 
@@ -645,14 +595,11 @@ colnames(sl_harmonized_dhs) = c("cluster_number", "weight", "contraceptive_any",
                                 "relate", "fuelcook", "ethnicity", "literacy",
                                 "tobacco", "occupation")
 ```
-\fontsize{11}{11}
 
 Finally, use the `write.csv()` function to send the harmonized IPUMS data set to a .csv file:
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 write.csv(sl_harmonized_dhs, file = "sl_harmonized_dhs.csv", row.names = FALSE)
 ```
-\fontsize{11}{11}
 
 
 
@@ -663,7 +610,6 @@ write.csv(sl_harmonized_dhs, file = "sl_harmonized_dhs.csv", row.names = FALSE)
 
 `compare_categories()`:
 
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 compare_categories = function(ipums_data = NULL, ipums_var = NULL, ipums_weight = NULL,
                               dhs_data = NULL, dhs_var = NULL, dhs_weight = NULL) {
@@ -711,14 +657,12 @@ compare_categories = function(ipums_data = NULL, ipums_var = NULL, ipums_weight 
   }
 }
 ```
-\fontsize{11}{11}
 
 
 
 
 `new_var_label()`:
 
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 new_var_label = function(dataframe, label) {
   # This function appends a variable label to a data frame.
@@ -737,14 +681,12 @@ new_var_label = function(dataframe, label) {
   return(dataframe)
 }
 ```
-\fontsize{11}{11}
 
 
 
 
 `write_ipums_output()`:
 
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 write_ipums_output = function(workbook_name, sheet_name, ipums_data, ipums_var_names, 
                               ipums_freq_tables, output_start_row = 1) {
@@ -809,14 +751,12 @@ write_ipums_output = function(workbook_name, sheet_name, ipums_data, ipums_var_n
   }
 }
 ```
-\fontsize{11}{11}
 
 
 
 
 `write_dhs_output()`:
 
-\fontsize{9}{11}
 ```{r warning = FALSE, eval = FALSE}
 write_dhs_output = function(workbook_name, sheet_name, dhs_data, dhs_var_names, 
                             dhs_freq_tables, output_start_row = 1) {
@@ -883,4 +823,3 @@ write_dhs_output = function(workbook_name, sheet_name, dhs_data, dhs_var_names,
   }
 }
 ```
-\fontsize{9}{11}
