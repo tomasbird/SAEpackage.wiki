@@ -1,233 +1,3 @@
-```{r message = FALSE, warning = FALSE, include = FALSE}
-################################################################################
-
-##### Packages #####
-
-library(foreign)
-library(tibble)
-library(haven)
-library(expss)
-library(dplyr)
-library(openxlsx)
-
-
-
-
-
-##### Functions #####
-
-compare_categories = function(ipums_data = NULL, ipums_var = NULL, ipums_weight = NULL, dhs_data = NULL, dhs_var = NULL, dhs_weight = NULL) {
-  # This function creates a weighted frequency table for a maximum of one IPUMS variable and one DHS variable.
-  # The purpose of this function is to easily compare the categories and frequencies of potentially
-  # harmonizable IPUMS and DHS variables as a preliminary step in the harmonization process.
-  #
-  # Inputs:
-  #   ipums_data = Name of the IPUMS data frame (e.g., "sl2015_ipums"). Must be entered as a string.
-  #   ipums_var = Name of the variable in the IPUMS data frame for which the table is to be constructed
-  #               (e.g., "SL2015_MARST"). Must be entered as a string.
-  #   ipums_weight = Name of the variable in the IPUMS data frame corresponding to the weight variable
-  #                  (e.g., "PERWT"). Must be entered as a string.
-  #   dhs_data = Name of the DHS data frame (e.g., "sl2019_dhs_ir"). Must be entered as a string.
-  #   dhs_var = Name of the variable in the DHS data frame for which the table is to be constructed
-  #               (e.g., "V501"). Must be entered as a string.
-  #   dhs_weight = Name of the variable in the IPUMS data frame corresponding to the weight variable
-  #                  (e.g., "V005R"). Must be entered as a string.
-  #
-  # Prints:
-  #   Two tables of weighted counts and percents: One for ipums_var, and one for dhs_var.
-  #
-  
-  
-  if(!any(is.null(ipums_data), is.null(ipums_var), is.null(ipums_weight))) {
-    IPUMS = eval(parse(text = noquote(paste0(ipums_data, "$", ipums_var))))
-    weight_ipums = eval(parse(text = noquote(paste0(ipums_data, "$", ipums_weight))))
-    
-    print(noquote(paste0("IPUMS weighted frequency table for ", ipums_var, ":")))
-    print(fre(IPUMS, weight = weight_ipums)[, c(1:2, 4)])
-    
-    cat("\n\n\n")
-  }
-  
-  if(!any(is.null(dhs_data), is.null(dhs_var), is.null(dhs_weight))) {
-    DHS = eval(parse(text = noquote(paste0(dhs_data, "$", dhs_var))))
-    weight_dhs = eval(parse(text = noquote(paste0(dhs_data, "$", dhs_weight))))
-    
-    print(noquote(paste0("DHS weighted frequency table for ", dhs_var, ":")))
-    print(fre(DHS, weight = weight_dhs)[, c(1:2, 4)])
-  }
-}
-
-new_var_label = function(dataframe, label) {
-  # This function appends a variable label to a data frame.
-  #
-  # Inputs:
-  #   dataframe = The data frame to which the user would like to append a variable label.
-  #   label = Variable label that the user would like to append to the data frame. Must be
-  #           a string of characters; otherwise, the function will return an error message.
-  #
-  # Returns:
-  #   An updated version of the dataframe that includes the new variable label.
-  #
-  
-  attr(dataframe, "variable.labels") = c(attr(dataframe, "variable.labels"), label)
-  
-  return(dataframe)
-}
-
-write_ipums_output = function(workbook_name, sheet_name, ipums_data, ipums_var_names, ipums_freq_tables, output_start_row = 1) {
-  # This function writes the IPUMS harmonization output to an excel workbook.
-  #
-  # Inputs:
-  #   workbook_name = Name of the object that identifies the excel workbook in which the output is being stored.
-  #   sheet_name = Name of the sheet within workbook_name to which the output should be written.
-  #   ipums_data = Name of the IPUMS dataset.
-  #   ipums_var_names = Vector of IPUMS variable names indicating the variables that are to be written to sheet_name. Must be
-  #                     the same length as ipums_freq_tables, otherwise the function returns an error message. Must also have
-  #                     a length of no more than 3, otherwise the function returns an error message.
-  #   ipums_freq_tables = List of data frames corresponding to the variables listed in ipums_var_names. Must be the same length
-  #                       as ipums_var_names, otherwise the function returns an error message. Must also have a length of no more
-  #                       than 3, otherwise the function returns an error message.
-  #
-  # Returns:
-  #   Nothing. The function prints the output to the excel sheet/workbook, as specified by the user.
-  #
-  
-  if (length(ipums_var_names) != length(ipums_freq_tables)) {
-    return("Error: ipums_var_names must be the same length as ipums_freq_tables.")
-  }
-  
-  if (length(ipums_var_names) > 3) {
-    return("Error: ipums_var_names and ipums_freq_tables must have lengths of no more than 3.")
-  }
-  
-  for (i in 1:length(ipums_var_names)) {
-    if (i == 1) {
-      writeData(workbook_name, sheet = sheet_name, startRow = output_start_row, "IPUMS 2015")
-      writeData(workbook_name, sheet = sheet_name, startRow = output_start_row + 1,
-                attr(ipums_data, "variable.labels")[which(attr(ipums_data, "names") == ipums_var_names[i])])
-      writeData(workbook_name, sheet = sheet_name, startRow = output_start_row + 3,
-                cbind(ipums_freq_tables[[i]][,1], round(ipums_freq_tables[[i]][,2], 0), round(ipums_freq_tables[[i]][,-c(1,2)], 2)))
-    }
-    if (i == 2) {
-      writeData(workbook_name, sheet = sheet_name, startRow = nrow(ipums_freq_tables[[i - 1]]) + (output_start_row + 7),
-                attr(ipums_data, "variable.labels")[which(attr(ipums_data, "names") == ipums_var_names[i])])
-      writeData(workbook_name, sheet = sheet_name, startRow = nrow(ipums_freq_tables[[i - 1]]) + (output_start_row + 9),
-                cbind(ipums_freq_tables[[i]][,1], round(ipums_freq_tables[[i]][,2], 0), round(ipums_freq_tables[[i]][,-c(1,2)], 2)))
-    }
-    if (i == 3) {
-      writeData(workbook_name, sheet = sheet_name, startRow = nrow(ipums_freq_tables[[i - 2]]) + nrow(ipums_freq_tables[[i - 1]]) + (output_start_row + 13),
-                attr(ipums_data, "variable.labels")[which(attr(ipums_data, "names") == ipums_var_names[i])])
-      writeData(workbook_name, sheet = sheet_name, startRow = nrow(ipums_freq_tables[[i - 2]]) + nrow(ipums_freq_tables[[i - 1]]) + (output_start_row + 15),
-                cbind(ipums_freq_tables[[i]][,1], round(ipums_freq_tables[[i]][,2], 0), round(ipums_freq_tables[[i]][,-c(1,2)], 2)))
-    }
-  }
-}
-
-write_dhs_output = function(workbook_name, sheet_name, dhs_data, dhs_var_names, dhs_freq_tables, output_start_row = 1) {
-  # This function writes the DHS harmonization output to an excel workbook.
-  #
-  # Inputs:
-  #   workbook_name = Name of the object that identifies the excel workbook in which the output is being stored.
-  #   sheet_name = Name of the sheet within workbook_name to which the output should be written.
-  #   dhs_data = Name of the DHS dataset.
-  #   dhs_var_names = Vector of DHS variable names indicating the variables that are to be written to sheet_name. Must be
-  #                   the same length as dhs_freq_tables, otherwise the function returns an error message. Must also have
-  #                     a length of no more than 3, otherwise the function returns an error message.
-  #   dhs_freq_tables = List of data frames corresponding to the variables listed in dhs_var_names. Must be the same length
-  #                     as dhs_var_names, otherwise the function returns an error message. Must also have a length of no more
-  #                     than 3, otherwise the function returns an error message.
-  #
-  # Returns:
-  #   Nothing. The function prints the output to the excel sheet/workbook, as specified by the user.
-  #
-  
-  if (length(dhs_var_names) != length(dhs_freq_tables)) {
-    return("Error: dhs_var_names must be the same length as dhs_freq_tables.")
-  }
-  
-  if (length(dhs_var_names) > 3) {
-    return("Error: dhs_var_names and dhs_freq_tables must have lengths of no more than 3.")
-  }
-  
-  
-  for (i in 1:length(dhs_var_names)) {
-    if (i == 1) {
-      writeData(workbook_name, sheet = sheet_name, startRow = output_start_row, startCol = 10, "DHS 2019")
-      writeData(workbook_name, sheet = sheet_name, startRow = output_start_row + 1, startCol = 10,
-                attr(dhs_data, "variable.labels")[which(attr(dhs_data, "names") == dhs_var_names[i])])
-      writeData(workbook_name, sheet = sheet_name, startRow = output_start_row + 3, startCol = 10,
-                cbind(dhs_freq_tables[[i]][,1], round(dhs_freq_tables[[i]][,2], 0), round(dhs_freq_tables[[i]][,-c(1,2)], 2)))
-    }
-    if (i == 2) {
-      writeData(workbook_name, sheet = sheet_name, startRow = nrow(dhs_freq_tables[[i - 1]]) + (output_start_row + 7), startCol = 10,
-                attr(dhs_data, "variable.labels")[which(attr(dhs_data, "names") == dhs_var_names[i])])
-      writeData(workbook_name, sheet = sheet_name, startRow = nrow(dhs_freq_tables[[i - 1]]) + (output_start_row + 9), startCol = 10,
-                cbind(dhs_freq_tables[[i]][,1], round(dhs_freq_tables[[i]][,2], 0), round(dhs_freq_tables[[i]][,-c(1,2)], 2)))
-    }
-    if (i == 3) {
-      writeData(workbook_name, sheet = sheet_name, startRow = nrow(dhs_freq_tables[[i - 2]]) + nrow(dhs_freq_tables[[i - 1]]) + (output_start_row + 13), startCol = 10,
-                attr(dhs_data, "variable.labels")[which(attr(dhs_data, "names") == dhs_var_names[i])])
-      writeData(workbook_name, sheet = sheet_name, startRow = nrow(dhs_freq_tables[[i - 2]]) + nrow(dhs_freq_tables[[i - 1]]) + (output_start_row + 15), startCol = 10,
-                cbind(dhs_freq_tables[[i]][,1], round(dhs_freq_tables[[i]][,2], 0), round(dhs_freq_tables[[i]][,-c(1,2)], 2)))
-    }
-  }
-}
-
-################################################################################
-
-################################################################################
-
-##### Read in data #####
-
-##### IPUMS 2015
-
-# Identify file path
-path_ipums = "/Volumes/GoogleDrive/.shortcut-targets-by-id/1XdYbEgPW5fM1CNlY9pQMfA1ncDwez6VI/_projKOSTAT/_OriginalData/SierraLeoneIPUMS2015/sl2015a_ipums.sav"
-
-# Store file as data frame
-if (!exists("sl2015_ipums_orig")) {
-  sl2015_ipums_orig = read.spss(path_ipums, to.data.frame = TRUE)
-}
-
-# Make copy of data frame for analysis
-sl2015_ipums = sl2015_ipums_orig
-
-# Convert age to numeric variable
-levels(sl2015_ipums$SL2015A_AGE)[1:3] = c("0", "1", "2")
-levels(sl2015_ipums$SL2015A_AGE)[which(levels(sl2015_ipums$SL2015A_AGE) == "101+ years")] = "101"
-sl2015_ipums$SL2015A_AGE = as.numeric(sl2015_ipums$SL2015A_AGE) - 1
-
-# Filter by sex (female), age (15-49), and household type (household)
-sl2015_ipums = sl2015_ipums[(sl2015_ipums$SL2015A_SEX == "Female" & 
-                               sl2015_ipums$SL2015A_AGE >= 15 & sl2015_ipums$SL2015A_AGE <= 49 &
-                               sl2015_ipums$SL2015A_HHTYPE == "Household"),]
-
-
-
-
-
-##### DHS 2019
-
-# Identify file path
-path_dhs = "/Volumes/GoogleDrive/.shortcut-targets-by-id/1XdYbEgPW5fM1CNlY9pQMfA1ncDwez6VI/_projKOSTAT/_OriginalData/SierraLeoneDHS2019/SL_2019_DHS_10012021_1417_61748/SLIR7ASV/SLIR7AFL.SAV"
-
-# Store file as data frame
-if (!exists("sl2019_dhs_ir_orig")) {
-  sl2019_dhs_ir_orig = read.spss(path_dhs, to.data.frame = TRUE)
-}
-
-# Make copy of data frame for analysis
-sl2019_dhs_ir = sl2019_dhs_ir_orig
-
-# Create column for rescaled sample weight (V005R)
-sl2019_dhs_ir$V005R = sl2019_dhs_ir$V005/1000000
-
-# Add variable label for new column
-sl2019_dhs_ir = new_var_label(sl2019_dhs_ir, "Women's individual sample weight (6 decimals) (recode)")
-
-################################################################################
-```
-
 # Introduction
 
 This manual provides a step-by-step guide to harmonizing census and survey data for the purposes of small area estimation (SAE). More specifically, we describe how to create harmonized files of census data from IPUMS International (IPUMSI) and survey data from Demographic and Health Surveys (DHS). These harmonized data files can subsequently be used to construct SAE models for DHS indicator variables.
@@ -236,15 +6,12 @@ To motivate the technical instructions in this manual, we consider a case study 
 
 The diagram below provides a visual overview of the data harmonization procedure that we introduce in this manual:
 
-```{r out.width = "68%", fig.align = "center", echo = FALSE}
-knitr::include_graphics("Data Harmonization Flowchart.png")
-```
+Data Harmonization Flowchart.png
 
 
 
 
 
-\pagebreak
 
 # Step 1: Download data
 
@@ -303,8 +70,6 @@ Once you have logged into your account, proceed as follows to download the surve
 
 
 
-
-\pagebreak
 
 # Step 2: SAE preliminaries
 
@@ -401,7 +166,6 @@ In some cases, other variables (e.g., marital status, household occupancy/vacanc
 
 
 
-\pagebreak
 
 # Step 3: Data preparation
 
@@ -545,7 +309,6 @@ Finally, create a document to take notes, either in Microsoft Word, Google Docs,
 
 
 
-\pagebreak
 
 # Step 4: Variable harmonization
 
@@ -784,7 +547,6 @@ At this stage, you should also create the census area variable (if it is not alr
 
 
 
-\pagebreak
 
 # Step 5: Create harmonized data files
 
@@ -894,7 +656,6 @@ write.csv(sl_harmonized_dhs, file = "sl_harmonized_dhs.csv", row.names = FALSE)
 
 
 
-\pagebreak
 
 # Appendix: User-defined R functions
 
@@ -952,7 +713,6 @@ compare_categories = function(ipums_data = NULL, ipums_var = NULL, ipums_weight 
 
 
 
-\pagebreak
 
 `new_var_label()`:
 
@@ -979,7 +739,6 @@ new_var_label = function(dataframe, label) {
 
 
 
-\pagebreak
 
 `write_ipums_output()`:
 
@@ -1052,7 +811,6 @@ write_ipums_output = function(workbook_name, sheet_name, ipums_data, ipums_var_n
 
 
 
-\pagebreak
 
 `write_dhs_output()`:
 
